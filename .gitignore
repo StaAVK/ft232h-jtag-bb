@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+
+# Claude Code
+.claude/
+CLAUDE.md
+
+# Local documentation
+docs/
+
+# Trace logs
+*.log

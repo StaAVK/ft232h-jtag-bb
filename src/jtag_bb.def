@@ -1,0 +1,30 @@
+LIBRARY jtag_bb
+EXPORTS
+    reset_tap                    @1
+    state_move                   @2
+    state_jump                   @3
+    scan_out                     @4
+    scan_in                      @5
+    scan_io                      @6
+    bdm_shift                    @7
+    init_jtag_controller         @8
+    release_to_os                @9
+    os_delay                     @10
+    write_outputs                @11
+    write_pin                    @12
+    jtag_speed                   @13
+    read_inputs                  @14
+    jtag_discrete_io             @15
+    jtag_trst                    @16
+    jtag_divisor                 @17
+    jtag_set_base_address        @18
+    jtag_get_base_address        @19
+    scan_chain_position          @20
+    jtag_logging_on              @21
+    jtag_logging_off             @22
+    jtag_driver_configuration    @23
+    scan_in_partial              @24
+    jtag_io_error                @25
+    jtag_driver_version          @26
+    scan_only                    @27
+    get_state                    @28

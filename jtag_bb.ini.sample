@@ -1,0 +1,65 @@
+; jtag_bb.ini - settings of the FT232H implementation of jtag_bb.dll
+; Put the file next to jtag_bb.dll (same base name). Every key is optional; a missing file means the defaults shown here.
+
+[ft232h]
+; which chip: by serial number, by description, otherwise by index (0 = first FTDI device)
+;serial=FT9XYZ12
+;description=FT232H MPSSE
+device_index=0
+; USB latency timer in ms (1 = lowest)
+latency_ms=1
+; time to wait for one answer from the chip, ms
+io_timeout_ms=1000
+; largest data command (bytes) sent before its answer is read; protects against USB FIFO stalls
+chunk_bytes=4096
+
+[pins]
+; FT232H pin numbers: 0..7 = ADBUS0..7, 8..15 = ACBUS0..7 ("none" = not connected).
+; ADBUS0..3 are fixed: TCK, TDI(DO), TDO(DI), TMS.
+; TRST#      output
+trst=4
+; SDBREQ#    output
+dbreq=5
+; SYS_RST#   output, C0 (ACBUS0) drives the reset NMOS Q1 on the adapter board
+sys_rst=8
+; SDBRDY     input, D6 (ADBUS6)
+dbrdy=6
+; legacy output bit 0 (flag used by Wigglers.dll); not a target signal
+flag0=none
+; output enable of the level translators: C1 (ACBUS1) on the adapter board.
+; Enabled last in init_jtag_controller, disabled when the DLL unloads. "none" = not used (OE must be enabled by the board).
+oe=9
+oe_active_high=1
+; levels: "active low" means the asserted signal is driven to 0 V
+trst_active_low=1
+dbreq_active_low=1
+; C0 = 1 opens Q1 and pulls SYS_RST# to 0, so this signal is active high on the pin
+sys_rst_active_low=0
+; SDBRDY is seen when the pin is high
+dbrdy_active_high=1
+
+[speed]
+; TCK in Hz for the legacy divisor 0..7 (jtag_speed(1..8) -> divisor 0..7; the Macraigor DLLs ask for speed 1 = divisor 0).
+; The real frequencies of the original LPT cable were never measured: these are conservative values to be adjusted.
+; Range of the FT232H MPSSE: 458 Hz .. 30 MHz.
+tck_hz0=1000000
+tck_hz1=500000
+tck_hz2=250000
+tck_hz3=125000
+tck_hz4=62500
+tck_hz5=31250
+tck_hz6=15625
+tck_hz7=7812
+
+[jtag_bb]
+; TAP engine: compat = the original command table (default; the tracked state is the requested state, traces match the
+; reference DLL bit by bit); clean = real 16-state TAP model with shortest TMS paths, the tracked state is the physical state
+tap_engine=compat
+; call trace in the format of the reference DLL (diff-able against its golden traces)
+trace=0
+log_append=0
+log_file=jtag_bb_ft.log
+; value returned by jtag_driver_version(); default 1 (what the Macraigor DLLs expect). Macraigor OCD Commander demands >= 0x2002 (use 0x2002)
+;driver_version=1
+; bits ORed into read_inputs() (default 0). Macraigor OCD Commander treats bit 0x10 as "target powered" (use 0x10)
+;input_or=0

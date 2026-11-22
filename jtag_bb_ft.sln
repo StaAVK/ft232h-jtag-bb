@@ -1,0 +1,23 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "jtag_bb_ft", "jtag_bb_ft.vcxproj", "{5C2D7A31-8F4B-4E0A-9B6D-3A71C0E5F2D4}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_ft232h", "test_ft232h.vcxproj", "{A3E91B64-17C2-4D58-8E0F-6B2D95A4C713}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x86 = Debug|x86
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5C2D7A31-8F4B-4E0A-9B6D-3A71C0E5F2D4}.Debug|x86.ActiveCfg = Debug|Win32
+		{5C2D7A31-8F4B-4E0A-9B6D-3A71C0E5F2D4}.Debug|x86.Build.0 = Debug|Win32
+		{5C2D7A31-8F4B-4E0A-9B6D-3A71C0E5F2D4}.Release|x86.ActiveCfg = Release|Win32
+		{5C2D7A31-8F4B-4E0A-9B6D-3A71C0E5F2D4}.Release|x86.Build.0 = Release|Win32
+		{A3E91B64-17C2-4D58-8E0F-6B2D95A4C713}.Debug|x86.ActiveCfg = Debug|Win32
+		{A3E91B64-17C2-4D58-8E0F-6B2D95A4C713}.Debug|x86.Build.0 = Debug|Win32
+		{A3E91B64-17C2-4D58-8E0F-6B2D95A4C713}.Release|x86.ActiveCfg = Release|Win32
+		{A3E91B64-17C2-4D58-8E0F-6B2D95A4C713}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+EndGlobal
