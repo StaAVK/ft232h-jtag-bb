@@ -2,6 +2,11 @@
 
 A drop-in replacement for `jtag_bb.dll` (Macraigor Wiggler, LPT) with the same ABI: the Macraigor DLLs that load it (`Template.dll`, `Wigglers.dll`) work unmodified, while JTAG and the control signals go through an FTDI FT232H (MPSSE).
 
+The library is used by:
+
+- **AMD HDT6** and **AMD HDT7** (Hardware Debug Tool), through `Template.dll` / `Wigglers.dll`;
+- **Macraigor OCD Commander** (set `driver_version` and `input_or` in `[jtag_bb]`, see [Settings](#jtag_bb--behaviour-and-diagnostics)).
+
 ## Contents
 
 ```
